@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<!--
+  بسم الله الرحمن الرحيم
+  Bismillah ir-Rahman ir-Rahim
+  In the name of Allah, the Most Gracious, the Most Merciful.
+
+  FleetPilot User's Manual
+  Developed by Zaid Adib Ansari · Creed-to-Commerce™
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Zaid Adib Ansari">
+<title>FleetPilot User's Manual · Turo Host Growth Suite</title>
+<meta name="description" content="Step-by-step user's manual for FleetPilot, the Turo Host Growth Suite.">
+<style>
+@font-face{font-family:"Amiri";src:url("fonts/amiri-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2190-2199}
+@font-face{font-family:"Amiri";src:url("fonts/amiri-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2190-2199}
+@font-face{font-family:"Amiri";src:url("fonts/amiri-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Amiri";src:url("fonts/amiri-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+:root{
+  --bg:#f7f2e6; --card:#fffdf8; --ink:#1c2a23; --muted:#5f6b63; --line:#e6dcc6;
+  --gold:#c9a227; --gold-light:#e3c766; --accent:#94700f; --accent-soft:#f6edd2;
+  --green:#2e7d4f; --green-soft:#e1f1e6; --red:#b03a2e; --red-soft:#f8e1dd; --amber-soft:#fbf0d9;
+  --navy:#0e3b2e; --navy-deep:#0a2a21;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--accent)}
+.bismillah{background:var(--navy-deep);color:var(--gold-light);text-align:center;padding:10px 12px 8px;line-height:1.3}
+.bismillah .ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic","Geeza Pro",serif;font-weight:700;font-size:26px;direction:rtl;line-height:1.9}
+.bismillah .tr{font-size:12px;color:#c8d6cd}
+.hero{background:linear-gradient(135deg,var(--navy-deep),var(--navy) 60%,#14523f);color:#fff;border-bottom:3px solid var(--gold);padding:38px 24px 34px}
+.hero .in{max-width:1180px;margin:0 auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--navy-deep);display:grid;place-items:center;font-weight:900;font-size:28px;box-shadow:0 0 0 3px rgba(227,199,102,.3)}
+.hero h1{font-family:"Amiri",Georgia,serif;font-size:44px;line-height:1.1;margin:0}
+.hero p{margin:6px 0 0;color:#d5e1d9;max-width:640px}
+.hero .meta{color:var(--gold-light);font-size:14px;margin-top:10px}
+.hero .actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:var(--navy-deep);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;color:var(--gold-light)}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:28px 24px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding:20px 14px}.toc{position:static!important;max-height:none!important}}
+.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px}
+.toc input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;margin-bottom:10px}
+.toc input:focus{outline:2px solid var(--gold);border-color:transparent}
+.toc b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 4px}
+.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a:hover{background:var(--accent-soft)}
+.toc a.on{background:var(--navy);color:#fff}
+.toc .none{font-size:13px;color:var(--muted);padding:6px 10px;display:none}
+main section{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:26px 30px;margin-bottom:22px}
+@media(max-width:620px){main section{padding:20px 18px}.hero h1{font-size:34px}}
+main section.hidden{display:none}
+h2{font-family:"Amiri",Georgia,serif;font-size:32px;line-height:1.15;color:var(--navy);margin:0 0 4px}
+h2 .num{color:var(--gold);margin-right:8px}
+h3{font-size:18px;color:var(--navy);margin:24px 0 8px}
+.lead{color:var(--muted);margin-top:0;font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 6px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+tr:nth-child(even) td{background:#fbf7ec}
+.tw{overflow-x:auto}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 14px 50px}
+ol.steps>li:before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:grid;place-items:center;font-weight:800;font-family:"Amiri",Georgia,serif;font-size:18px}
+.note,.tip,.warn{border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:15px}
+.tip{border-left:4px solid var(--green);background:var(--green-soft)}
+.note{border-left:4px solid var(--gold);background:var(--accent-soft)}
+.warn{border-left:4px solid var(--red);background:var(--red-soft)}
+.tip b:first-child,.note b:first-child,.warn b:first-child{display:block;margin-bottom:2px}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--navy-deep);color:var(--gold-light);padding:12px 16px;border-radius:10px;font-size:14px;overflow-x:auto;white-space:pre}
+kbd,.ui{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fff;font-size:13.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+.b-planned{background:var(--gold-light);color:var(--navy-deep)}
+.b-active{background:var(--navy);color:#fff}
+.b-done{background:#9fcfae;color:var(--navy-deep)}
+.b-cancel{background:#e3ece6;color:var(--navy)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.flow .arrow{color:var(--gold);font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.cards div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbf7ec;font-size:14.5px}
+.cards b{display:block;color:var(--navy)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details[open] summary{margin-bottom:6px}
+mark{background:var(--gold-light);color:inherit;border-radius:3px}
+footer{background:var(--navy-deep);color:#c8d6cd;font-size:13px;border-top:3px solid var(--gold)}
+footer .in{max-width:1180px;margin:0 auto;padding:20px 24px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer .c2c{font-family:"Amiri",Georgia,serif;font-size:20px;color:var(--gold-light)}
+footer b{color:#fff}
+.top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold-light);border:1px solid var(--gold);display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media print{
+  .toc,.hero .actions,.top{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;font-size:12pt}
+  main section{break-inside:auto;page-break-before:always;border:0;padding:0 0 10px;box-shadow:none}
+  main section:first-child{page-break-before:avoid}
+  main section.hidden{display:block!important}
+  .bismillah,.hero,th,.formula,ol.steps>li:before,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="bismillah" role="note" aria-label="Bismillah ir-Rahman ir-Rahim: In the name of Allah, the Most Gracious, the Most Merciful">
+  <div class="ar" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="tr">Bismillah ir-Rahman ir-Rahim · In the name of Allah, the Most Gracious, the Most Merciful</div>
+</div>
+
+<header class="hero">
+  <div class="in">
+    <div class="logo" aria-hidden="true">FP</div>
+    <div>
+      <h1>FleetPilot User's Manual</h1>
+      <p>How to price, track, grow and promote a Turo car rental business with the FleetPilot Turo Host Growth Suite.</p>
+      <div class="meta">Developed by Zaid Adib Ansari · Creed-to-Commerce™</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="index.html">Open the app →</a>
+      <button class="btn ghost" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Manual contents">
+    <input type="search" id="q" placeholder="Search the manual…" aria-label="Search the manual">
+    <div class="none" id="none">No sections match.</div>
+    <b>Getting started</b>
+    <a href="#welcome">Welcome</a>
+    <a href="#quickstart">Quick start (10 minutes)</a>
+    <a href="#tour">Finding your way around</a>
+    <b>The app, tab by tab</b>
+    <a href="#dashboard">1 · Dashboard</a>
+    <a href="#fleet">2 · Fleet</a>
+    <a href="#rentals">3 · Rentals</a>
+    <a href="#pricing">4 · Pricing Guide</a>
+    <a href="#deal">5 · Deal Analyzer</a>
+    <a href="#growth">6 · Growth Plan</a>
+    <a href="#promote">7 · Promote</a>
+    <a href="#reports">8 · Reports</a>
+    <a href="#settings">9 · Settings and data</a>
+    <b>Running the business</b>
+    <a href="#routine">Weekly and monthly routine</a>
+    <a href="#deploy">Putting the app online</a>
+    <a href="#faq">Questions and fixes</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+
+  <main id="content">
+
+<!-- WELCOME -->
+<section id="welcome">
+  <h2>Welcome to FleetPilot</h2>
+  <p class="lead">FleetPilot gives a Turo host one place to see what each car really earns, price it well, keep track of every booking, and plan the next car.</p>
+  <p>The app is organized around four questions every growing host asks:</p>
+  <div class="cards">
+    <div><b>Am I making money?</b>Dashboard, Fleet and Reports show earnings after Turo's share and your costs, car by car.</div>
+    <div><b>Am I priced right?</b>The Pricing Guide sets a smart daily rate, a break-even floor, and prices for weekends, holidays and long trips.</div>
+    <div><b>What's booked, and what's coming up?</b>The Rentals tab tracks every trip from booking to return, along with expenses.</div>
+    <div><b>How do I get more cars?</b>The Deal Analyzer tests a car before you buy it, and the Growth Plan maps out your next cars.</div>
+  </div>
+  <h3>What you need</h3>
+  <ul>
+    <li>Any modern web browser on a computer, tablet or phone (Chrome, Safari, Edge or Firefox).</li>
+    <li>Your numbers for each car: daily rate, loan or lease payment, insurance, and typical booked days.</li>
+    <li>No account or password. FleetPilot saves your data in your own browser.</li>
+  </ul>
+  <div class="note"><b>Your data stays on your device</b>Everything you enter is saved only in the browser you are using. Nobody else can see it, including the developer. It also means a different browser or device starts empty, so use <a href="#settings">Export backup</a> regularly.</div>
+</section>
+
+<!-- QUICK START -->
+<section id="quickstart">
+  <h2>Quick start: your first 10 minutes</h2>
+  <p class="lead">Do these steps in order. By the end, the dashboard will show your real business.</p>
+  <ol class="steps">
+    <li><b>Look around with the sample data.</b> The first time you open the app, it's loaded with three demo cars, ten rentals and a few expenses. Click through each tab to see how it works. A yellow banner on the Dashboard reminds you that the data is sample data.</li>
+    <li><b>Brand the app.</b> Go to <span class="ui">Settings</span>, enter your business name, tagline and city, and click <span class="ui">Save</span>. Your name appears in the header, the marketing text and every PDF report.</li>
+    <li><b>Remove the sample data.</b> Click <span class="ui">Remove sample data</span>, either in the Dashboard banner or in Settings. Only the demo records are deleted.</li>
+    <li><b>Add your cars.</b> Go to <span class="ui">Fleet</span> → <span class="ui">+ Add a car</span>. Fill in one car at a time using its real monthly costs (see <a href="#fleet">Fleet</a> for what each field means).</li>
+    <li><b>Log your current and upcoming bookings.</b> Go to <span class="ui">Rentals</span> → <span class="ui">+ New rental</span> for each trip on your Turo calendar.</li>
+    <li><b>Check your prices.</b> Open the <span class="ui">Pricing Guide</span>, enter one car's details, and compare the suggested rate and break-even rate with what you charge now.</li>
+    <li><b>Make a backup.</b> In <span class="ui">Settings</span>, click <span class="ui">Export backup (.json)</span> and keep the file somewhere safe.</li>
+  </ol>
+  <div class="tip"><b>Tip</b>You don't need perfect numbers on day one. Use your best estimates, then update them after a month of logging real rentals and expenses.</div>
+</section>
+
+<!-- TOUR -->
+<section id="tour">
+  <h2>Finding your way around</h2>
+  <p class="lead">Every screen has the same layout.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Part of the screen</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><b>Bismillah banner</b></td><td>Opens the app in the name of Allah.</td></tr>
+      <tr><td><b>Header</b></td><td>Shows your business name, tagline and city (set in Settings).</td></tr>
+      <tr><td><b>Tabs</b></td><td>Dashboard, Fleet, Rentals, Pricing Guide, Deal Analyzer, Growth Plan, Promote, Reports and Settings. The selected tab has a gold top edge. On a phone, swipe the tab bar sideways to see all tabs.</td></tr>
+      <tr><td><b>Cards</b></td><td>Each tool sits in a card. Fields recalculate as you type, so there is no Calculate button to press.</td></tr>
+      <tr><td><b>Pop-up forms</b></td><td>Adding a car, rental or expense opens a form. Click <span class="ui">Save</span> to keep it, or <span class="ui">Cancel</span> / <span class="ui">✕</span> to close without saving.</td></tr>
+      <tr><td><b>Messages</b></td><td>A short message appears at the bottom of the screen to confirm actions such as "Car saved" or "Copied".</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>Saving is automatic</b>Changes are saved the moment you make them. There is no Save button for the app as a whole.</div>
+  <div class="tip"><b>Bookmark a tab</b>Each tab has its own web address, for example <code>…/#rentals</code>. Bookmark it to open that tab directly.</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h2><span class="num">1</span>Dashboard</h2>
+  <p class="lead">The health check for your whole business, in one glance.</p>
+  <h3>Expected per month (from your fleet setup)</h3>
+  <p>These four figures come from the numbers you entered for each car in the Fleet tab:</p>
+  <ul>
+    <li><b>Cars in fleet</b>: how many cars you've added.</li>
+    <li><b>Monthly earnings</b>: what you keep after Turo's host share.</li>
+    <li><b>Monthly net profit</b>: earnings minus all car costs, with the yearly total underneath.</li>
+    <li><b>Average utilization</b>: the share of the month your cars are booked.</li>
+  </ul>
+  <h3>This month so far (from your rental log)</h3>
+  <p>These are <i>actual</i> results: rentals that started this month, the earnings from them, expenses you logged this month, and net profit so far. Comparing them with the expected figures shows whether the month is on track.</p>
+  <h3>Car-by-car scorecard</h3>
+  <p>Cars are ranked by monthly net profit, and each one gets a status:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Status</th><th>Monthly net profit</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><b>Strong</b></td><td>$300 or more</td><td>Keep it running. Consider raising its rate if it's booked most of the month.</td></tr>
+      <tr><td><b>OK</b></td><td>$100 to $299</td><td>Look for ways to improve: price, extras, or lower costs.</td></tr>
+      <tr><td><b>Needs review</b></td><td>Under $100</td><td>Check its costs, earnings plan and price. If nothing helps, consider selling it.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Next best moves</h3>
+  <p>The app looks at your data and suggests up to six actions. For example, it flags:</p>
+  <ul>
+    <li>an overdue return (an active trip past its return date)</li>
+    <li>handoffs in the next two days</li>
+    <li>cars booked less than 45% of the month (lower their price)</li>
+    <li>cars booked more than 80% of the month (raise their price)</li>
+    <li>cars earning under $100 a month</li>
+    <li>cars with few or no extras</li>
+    <li>when your fleet is profitable enough to add a car</li>
+  </ul>
+  <h3>Turo earnings plans</h3>
+  <p>A reference table of Turo's three US plans: how much of the trip price you keep (70%, 80% or 90%) and how much you pay per damage incident ($250, $1,500 or $2,750). Turo can change these terms, so check its help center before you choose a plan.</p>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <h2><span class="num">2</span>Fleet</h2>
+  <p class="lead">Your list of cars and what each one costs and earns in a typical month.</p>
+  <h3>Add a car</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">+ Add a car</span>.</li>
+    <li>Fill in the fields described below.</li>
+    <li>Click <span class="ui">Save car</span>. The car appears in the table, and the Dashboard updates.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+    <tbody>
+      <tr><td>Car</td><td>Year, make and model, e.g. "2022 Kia Sportage".</td></tr>
+      <tr><td>Segment</td><td>The type of vehicle (economy, SUV, minivan, luxury and so on). The Pricing Guide uses it.</td></tr>
+      <tr><td>Market value</td><td>What the car would sell for today, not what you paid.</td></tr>
+      <tr><td>Average daily rate</td><td>Your typical price per day on Turo.</td></tr>
+      <tr><td>Booked days / month</td><td>How many days a month the car is usually rented (maximum 31).</td></tr>
+      <tr><td>Trips / month</td><td>How many separate bookings a month. More trips means more cleaning and handoffs.</td></tr>
+      <tr><td>Earnings plan</td><td>Your Turo plan for this car: 70%, 80% or 90%.</td></tr>
+      <tr><td>Extras and delivery income / month</td><td>What guests pay each month for extras such as delivery, unlimited miles and prepaid refuel.</td></tr>
+      <tr><td>Loan or lease payment</td><td>Monthly payment. Enter 0 if the car is paid off.</td></tr>
+      <tr><td>Insurance / month</td><td>Your own insurance cost for this car.</td></tr>
+      <tr><td>Cost per trip</td><td>Cleaning, fuel top-ups and supplies for each trip.</td></tr>
+      <tr><td>Other costs / month</td><td>GPS tracker, parking, car washes, a share of maintenance and tires.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How the numbers are calculated</h3>
+  <div class="formula">Trip revenue     = (daily rate × booked days) + extras
+Your earnings    = trip revenue × earnings plan %
+Monthly costs    = payment + insurance + other costs + (cost per trip × trips)
+Net profit       = your earnings − monthly costs
+Yearly return    = (net profit × 12) ÷ market value</div>
+  <p><b>Yearly return on value</b> shows how hard the car works for the money tied up in it. A car worth $20,000 that nets $300 a month returns 18% a year.</p>
+  <h3>Edit or remove a car</h3>
+  <p>Click <span class="ui">Edit</span> to change a car's details, or <span class="ui">Remove</span> to take it off the fleet. When you remove a car, its rental history is kept, and those records are labeled "(removed)".</p>
+  <div class="note"><b>Keep the numbers current</b>Update a car's daily rate and booked days each month, based on what the Rentals tab shows. The Dashboard and Growth Plan are only as accurate as these numbers.</div>
+</section>
+
+<!-- RENTALS -->
+<section id="rentals">
+  <h2><span class="num">3</span>Rentals: booking plans and activity</h2>
+  <p class="lead">A record of every booking, from the day it's confirmed to the day the car comes back, plus every expense.</p>
+  <h3>The life of a rental</h3>
+  <div class="flow"><span class="badge b-planned">Planned</span><span class="arrow">→</span><span class="badge b-active">Active</span><span class="arrow">→</span><span class="badge b-done">Completed</span><span class="muted">&nbsp;or&nbsp;</span><span class="badge b-cancel">Cancelled</span></div>
+  <ul>
+    <li><b>Planned</b>: booked on Turo, but the trip hasn't started.</li>
+    <li><b>Active</b>: the guest has the car. Click <span class="ui">Start trip</span> at handoff.</li>
+    <li><b>Completed</b>: the car is back. Click <span class="ui">Complete</span>, then edit the rental to add miles driven and any notes.</li>
+    <li><b>Cancelled</b>: the trip won't happen. It's kept for your records but earns nothing.</li>
+  </ul>
+  <h3>Log a new rental</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">+ New rental</span>. You need at least one car in the Fleet first.</li>
+    <li>Choose the car. The daily rate and earnings plan fill in from that car, and you can change them for this trip.</li>
+    <li>Enter the guest's name, the start date and the return date, plus any extras or delivery charges for the trip.</li>
+    <li>Choose the trip type (Standard, Airport delivery, Weekly, Monthly, Event / holiday or Repair-shop replacement). Reports use this to show where your bookings come from.</li>
+    <li>Check the green summary line (days, trip charges and what you earn), then click <span class="ui">Save rental</span>.</li>
+  </ol>
+  <div class="warn"><b>Double-booking warning</b>If a new rental overlaps another booking for the same car, it's still saved, and a message warns you. Check your Turo calendar and fix the dates.</div>
+  <h3>Booking calendar: next 30 days</h3>
+  <p>One row per car and one square per day. Weekend dates are in gold.</p>
+  <ul>
+    <li>Pale gold square: planned rental</li>
+    <li>Dark green square: active rental</li>
+    <li>Light green square: completed rental</li>
+    <li>Beige square: open (no booking)</li>
+  </ul>
+  <p>Hover over a square to see the guest and dates. Rows of beige squares show where to lower the price or promote the car.</p>
+  <div class="note"><b>How days are counted</b>A rental from the 5th to the 8th counts as 3 days: the 5th, 6th and 7th. The return day is free for the next guest, which is how Turo counts trip days.</div>
+  <h3>Rental log and filters</h3>
+  <p>The log lists every rental, newest first. Filter it by status, car or month. Each row shows the dates, car, guest, days, trip charges, what you earn and the status, with buttons to move the trip to its next status, edit it, or delete it (✕).</p>
+  <h3>Expenses</h3>
+  <p>Click <span class="ui">+ Log expense</span> to record a cost as it happens: cleaning, maintenance, repairs, fuel or charging, tolls and parking, insurance, loan payments, delivery and transport, supplies, or other. Tie it to a car, or choose <i>General</i> for business-wide costs. Logged expenses appear in the Dashboard's monthly figures and in your reports.</p>
+  <h3>Activity history</h3>
+  <p>An automatic record of everything that happens in the app: cars added, rentals logged, trips started and completed, expenses, deletions and PDF reports created. The 25 most recent entries are shown. It's useful when a partner asks "what happened with that car last week?"</p>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2><span class="num">4</span>Pricing Guide</h2>
+  <p class="lead">Six tools for setting a daily rate that fills the calendar and still makes money.</p>
+  <h3>Part 1: Suggested daily rate</h3>
+  <p>Enter the vehicle segment, its current value, your market type and the model year. For the most accurate result, look up 3–5 similar cars near you on Turo and enter their average daily price.</p>
+  <div class="formula">Value estimate = (18 + value × 0.0016) × segment factor × market factor
+                 × 1.04 if the car is 2 years old or newer
+                 × 0.90 if the car is 8 years old or older
+With competitors = 40% value estimate + 60% competitor average
+Floor = target × 0.85      Ceiling = target × 1.20</div>
+  <p><b>How to use it:</b> price near the <i>floor</i> until you have about 5 good reviews, then move toward the <i>ceiling</i> as reviews and demand grow.</p>
+  <h3>Part 2: Break-even check</h3>
+  <p>Shows the lowest daily rate that covers your costs, and a minimum smart rate that includes your target profit.</p>
+  <div class="formula">Break-even rate    = (fixed costs + trips × cost per trip) ÷ (booked days × plan %)
+Minimum smart rate = break-even rate × (1 + target margin)</div>
+  <p>A green box means your target rate is profitable. A gold box means it isn't high enough yet. Lower your costs, get more booked days, or reconsider the car.</p>
+  <h3>Part 3: Price ladder</h3>
+  <p>Ready-to-use prices built from your target rate. Set them as custom prices and discounts in your Turo calendar.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Situation</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Weekday (Mon–Thu)</td><td>Base rate</td></tr>
+      <tr><td>Weekend (Fri–Sun)</td><td>+15–20%</td></tr>
+      <tr><td>Holiday / big event</td><td>+30–60%, with a 2–3 day minimum</td></tr>
+      <tr><td>Slow season</td><td>−10–15%</td></tr>
+      <tr><td>Last-minute open date (under 72 hours away)</td><td>−10%, only if the date would otherwise go unbooked</td></tr>
+      <tr><td>3+ day trip</td><td>5–8% discount</td></tr>
+      <tr><td>Weekly (7+ days)</td><td>12–18% discount</td></tr>
+      <tr><td>Monthly (30+ days)</td><td>25–35% discount; compare with local lease prices</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Part 4: Seasonal calendar</h3>
+  <p>Set a multiplier for each month, for example <code>1.25</code> for a busy summer month or <code>0.90</code> for a slow one. The suggested rate for that month updates right away. Your multipliers are saved.</p>
+  <h3>Part 5: Which earnings plan pays more?</h3>
+  <p>Enter your monthly trip revenue and how many damage incidents you expect per year. The table compares all three Turo plans:</p>
+  <div class="formula">Net per year = (monthly revenue × 12 × plan %) − (incidents × damage responsibility)</div>
+  <p>The plan with the highest net is marked <b>Best</b>. New hosts often do better with a lower-risk plan until they have a repair fund.</p>
+  <h3>Part 6: Extras and fees guide</h3>
+  <p>Suggested starting prices for unlimited miles, prepaid refuel, airport and custom delivery, child seats, post-trip cleaning, and beach or camping kits. Extras add to trip value with almost no extra work.</p>
+</section>
+
+<!-- DEAL -->
+<section id="deal">
+  <h2><span class="num">5</span>Deal Analyzer</h2>
+  <p class="lead">Test a car before you buy it, so emotion doesn't make the decision.</p>
+  <ol class="steps">
+    <li>Enter the car, its segment, purchase price, down payment, loan rate (APR) and loan term.</li>
+    <li>Add setup costs (tax, title, tracker, detailing, photos), monthly insurance, the daily rate you expect to charge, booked days, the earnings plan and other monthly costs.</li>
+    <li>Read the verdict and the buying rules. Everything updates as you type.</li>
+  </ol>
+  <h3>The five buying rules</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Rule</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Profit of at least $250 a month after all costs</td><td>Leaves room for surprises and repairs.</td></tr>
+      <tr><td>Earns back your cash (down payment + setup costs) within 18 months</td><td>Frees cash to buy the next car sooner.</td></tr>
+      <tr><td>Monthly trip revenue is at least 4% of the purchase price</td><td>Shows the price is right for the income the car brings in.</td></tr>
+      <tr><td>Costs are no more than 65% of earnings</td><td>Keeps the margin healthy.</td></tr>
+      <tr><td>Booked days estimate of 22 or fewer</td><td>Keeps the numbers realistic. Few cars are booked every day.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Reading the verdict</h3>
+  <ul>
+    <li><b>✅ Strong buy</b>: passes at least 4 rules and nets $250+ a month.</li>
+    <li><b>⚠️ Proceed with caution</b>: passes at least 3 rules and nets $100+ a month. Negotiate the price down, put more money down, or find a cheaper loan.</li>
+    <li><b>❌ Pass</b>: the numbers don't work. Your money will do better in a different car.</li>
+  </ul>
+  <p>When a deal works, click <span class="ui">Add this car to my fleet</span> to copy it into the Fleet tab, loan payment included.</p>
+  <div class="tip"><b>Tip</b>Test the same car two ways: once with your expected booked days and once with 5 fewer. If it still passes on the lower number, it's a safe buy.</div>
+  <p>The <b>Where to find good cars</b> card lists six sources, from former rental fleet cars to co-hosting cars owned by people you know.</p>
+</section>
+
+<!-- GROWTH -->
+<section id="growth">
+  <h2><span class="num">6</span>Growth Plan</h2>
+  <p class="lead">See how today's profits can pay for tomorrow's cars, and when.</p>
+  <h3>The growth model</h3>
+  <p>Click <span class="ui">Use my fleet numbers</span> to fill in your current car count and average profit, or enter your own figures:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Cars today</td><td>Cars you own and run now.</td></tr>
+      <tr><td>Net profit per car / month</td><td>Average net from the Fleet tab.</td></tr>
+      <tr><td>Cash set aside today</td><td>Money already saved for the next car.</td></tr>
+      <tr><td>Share of profit reinvested</td><td>The percentage of monthly profit saved for new cars. The rest is your pay.</td></tr>
+      <tr><td>Cash needed per new car</td><td>Down payment plus setup costs.</td></tr>
+      <tr><td>Target fleet size</td><td>Your goal.</td></tr>
+      <tr><td>Plan length</td><td>How many months to model (6 to 120).</td></tr>
+      <tr><td>Co-hosted cars added / year</td><td>Cars you manage for other owners. These grow the fleet without buying anything.</td></tr>
+      <tr><td>Your profit per co-hosted car</td><td>Your monthly share from each co-hosted car.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each month, the model adds reinvested profit to your savings. When savings reach the cash needed per car, it "buys" a car, and that car starts earning the next month. Co-hosted cars are added on an even schedule through the year.</p>
+  <h3>Results</h3>
+  <p>The results show your fleet size at the end of the plan, the month you reach your target, your monthly profit at the end, and your total pay over the plan. Two charts show fleet size and monthly profit over time, and the <b>car-buying timeline</b> lists every new car by month.</p>
+  <div class="tip"><b>Try different scenarios</b>Change one field at a time. For example, compare 50% with 80% reinvestment to see how many months sooner you'd reach your target.</div>
+  <h3>Growth roadmap</h3>
+  <p>A four-phase checklist with 30 items. Tick items off as they're done, and your progress is saved.</p>
+  <div class="cards">
+    <div><b>Phase 1 · Foundation</b>1–3 cars. Prove the model, earn All-Star Host status, build a repair fund.</div>
+    <div><b>Phase 2 · Systems</b>4–8 cars. LLC, cleaning help, contactless handoffs, monthly tracking.</div>
+    <div><b>Phase 3 · Scale</b>9–20 cars. Business credit, co-hosting, commercial insurance, an operations manager.</div>
+    <div><b>Phase 4 · Fleet business</b>20+ cars. Business plan, dashboards, staff manual, a second market.</div>
+  </div>
+  <p>The <b>Ways to pay for more cars</b> table compares six funding options, from reinvested profits to investor partners, with the pros and risks of each.</p>
+  <div class="note"><b>Before you grow</b>Confirm that your insurance and loan contracts allow car sharing, and ask a CPA about forming an LLC and about depreciation.</div>
+</section>
+
+<!-- PROMOTE -->
+<section id="promote">
+  <h2><span class="num">7</span>Promote</h2>
+  <p class="lead">Ready-to-copy marketing text, written from your own cars.</p>
+  <ol class="steps">
+    <li>Choose a car, list its key features separated by commas, and choose your main audience (air travelers, locals whose car is in the shop, business travelers, families, or road-trippers).</li>
+    <li>Paste your Turo listing or host profile link.</li>
+    <li>Click <span class="ui">Generate</span>. Six cards appear, each with a <span class="ui">Copy</span> button.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Output</th><th>Where to use it</th></tr></thead>
+    <tbody>
+      <tr><td>Listing title</td><td>The title of your Turo listing.</td></tr>
+      <tr><td>Listing description</td><td>The listing description. Adjust it to fit your rules.</td></tr>
+      <tr><td>Instagram caption</td><td>Instagram or Facebook posts, with hashtags for your city.</td></tr>
+      <tr><td>TikTok / Reels script</td><td>A shot-by-shot plan for a short video.</td></tr>
+      <tr><td>Review request message</td><td>Send to guests through Turo messaging after the trip.</td></tr>
+      <tr><td>Local partner outreach</td><td>Repair shops, hotels and event planners who can refer customers.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Below the generator, the <b>listing optimization checklist</b> (10 items, saved as you tick them) and the <b>12-week promotion calendar</b> give you a plan to follow.</p>
+  <div class="warn"><b>Follow Turo's rules</b>Always send people to your Turo listing or host profile. Turo doesn't allow hosts to take guests they met on Turo to off-platform bookings, and doing so can get your account removed.</div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports">
+  <h2><span class="num">8</span>Reports</h2>
+  <p class="lead">Professional PDF reports for partners, lenders, accountants or your own records.</p>
+  <ol class="steps">
+    <li>Choose a <b>report type</b> (see the table below).</li>
+    <li>Choose a <b>period</b>: This month, Last month, This quarter, Year to date or All time. You can also type your own From and To dates.</li>
+    <li>Optionally, add a <b>note for the cover page</b>, for example "Prepared for our quarterly partner meeting."</li>
+    <li>Check the <b>Period at a glance</b> numbers, then click <span class="ui">⬇ Download PDF report</span>. The file saves to your Downloads folder.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Report</th><th>Sections included</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Full business report</b></td><td>Summary, fleet performance, rental activity, expenses, pricing guide, growth plan</td><td>Investors, lenders, annual review</td></tr>
+      <tr><td><b>Performance report</b></td><td>Summary, fleet performance, rental activity, expenses</td><td>Monthly check-in</td></tr>
+      <tr><td><b>Rental activity report</b></td><td>Summary and every rental in the period</td><td>Booking history, disputes</td></tr>
+      <tr><td><b>Expense report</b></td><td>Summary, expenses by category, every expense</td><td>Your accountant, tax time</td></tr>
+      <tr><td><b>Fleet and profit report</b></td><td>Summary and each car's expected and actual results</td><td>Deciding which cars to keep or sell</td></tr>
+      <tr><td><b>Pricing guide report</b></td><td>Target rate, price ladder, seasonal prices, plan comparison</td><td>Pricing your calendar for the season</td></tr>
+      <tr><td><b>Growth plan report</b></td><td>Growth results, car-buying timeline, roadmap progress</td><td>Lenders, partners, goal setting</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every report opens with the Bismillah, shows your business name, the period and the date it was created, and has page numbers in the footer.</p>
+  <div class="note"><b>How the period is counted</b>A rental belongs to the period in which it <i>starts</i>. Expenses are counted by their date. Utilization = booked days ÷ (days in the period × number of cars).</div>
+  <div class="tip"><b>Pricing and growth reports</b>These use what's currently entered in the Pricing Guide and Growth Plan tabs. Set those up the way you want them before you download.</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <h2><span class="num">9</span>Settings and data</h2>
+  <p class="lead">Your brand, your backups, and full control over your data.</p>
+  <h3>Business details</h3>
+  <p>Enter the business name, tagline and city or market, then click <span class="ui">Save</span>. They appear in the header, the promotion text and every PDF report.</p>
+  <h3>Backup and restore</h3>
+  <ul>
+    <li><span class="ui">Export backup (.json)</span> downloads a file with all your cars, rentals, expenses, settings and checklist progress.</li>
+    <li><span class="ui">Import backup</span> loads a backup file. Use it to move your data to a new computer or browser, or to recover after clearing your browser.</li>
+    <li><span class="ui">Print / save as PDF</span> prints the screens of the app as they look.</li>
+  </ul>
+  <div class="warn"><b>Importing replaces your data</b>Importing a backup replaces everything currently in the app with what's in the file. Export a backup of the current data first if you might need it.</div>
+  <h3>Sample data controls</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><b>Remove sample data</b></td><td>Deletes only the 3 demo cars, their rentals and the demo expenses. Everything you entered yourself is kept.</td></tr>
+      <tr><td><b>Load sample data</b></td><td>Adds the demo data back alongside your own. Useful for showing someone how the app works.</td></tr>
+      <tr><td><b>Erase all data</b></td><td>Deletes every car, rental, expense and checklist tick. Your business name and city are kept. This can't be undone.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ROUTINE -->
+<section id="routine">
+  <h2>Weekly and monthly routine</h2>
+  <p class="lead">A short routine keeps the numbers accurate and the business growing.</p>
+  <h3>Every trip</h3>
+  <ul>
+    <li>Log the booking in <b>Rentals</b> as soon as it's confirmed on Turo.</li>
+    <li>Click <span class="ui">Start trip</span> at handoff and <span class="ui">Complete</span> at return. Add miles driven and notes.</li>
+    <li>Log cleaning, fuel and other costs as <b>expenses</b> the same day.</li>
+    <li>Send the <b>review request</b> from the Promote tab.</li>
+  </ul>
+  <h3>Every Monday (15 minutes)</h3>
+  <ul>
+    <li>Check the <b>Dashboard</b>'s next best moves and the 30-day booking calendar.</li>
+    <li>Lower prices 5–10% on open dates in the next 7 days. Raise them where you're nearly fully booked.</li>
+    <li>Post at least one piece of content made with the Promote tab.</li>
+  </ul>
+  <h3>First of every month (30 minutes)</h3>
+  <ul>
+    <li>Download a <b>Performance report</b> for last month.</li>
+    <li>Update each car's daily rate and booked days in <b>Fleet</b> to match what really happened.</li>
+    <li>Re-run the <b>Growth Plan</b> with your new numbers.</li>
+    <li>Tick off finished roadmap items.</li>
+    <li><b>Export a backup.</b></li>
+  </ul>
+  <h3>Every quarter</h3>
+  <ul>
+    <li>Review your seasonal multipliers and the earnings plan for each car.</li>
+    <li>Run cars marked "Needs review" through the <b>Deal Analyzer</b> at today's value to decide whether to keep or sell them.</li>
+    <li>Send the <b>Expense report</b> to your accountant.</li>
+  </ul>
+</section>
+
+<!-- DEPLOY -->
+<section id="deploy">
+  <h2>Putting the app online</h2>
+  <p class="lead">For the business owner or whoever sets up the website. This takes about 10 minutes, once.</p>
+  <h3>The files</h3>
+  <div class="tw"><table>
+    <thead><tr><th>File or folder</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>The app.</td></tr>
+      <tr><td><code>manual.html</code></td><td>This user's manual.</td></tr>
+      <tr><td><code>lib/</code></td><td>The tools that create PDF reports. Required.</td></tr>
+      <tr><td><code>fonts/</code></td><td>The Amiri font for the Bismillah and headings. Required.</td></tr>
+      <tr><td><code>vercel.json</code></td><td>Website settings for Vercel.</td></tr>
+      <tr><td><code>README.md</code></td><td>Technical notes.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>GitHub</h3>
+  <ol class="steps">
+    <li>Sign in at github.com and click <span class="ui">New repository</span>. Name it (for example <code>fleetpilot</code>) and click <span class="ui">Create repository</span>.</li>
+    <li>Click <span class="ui">uploading an existing file</span> and drag in <b>all</b> the files and both folders from the unzipped project.</li>
+    <li>Click <span class="ui">Commit changes</span>.</li>
+  </ol>
+  <h3>Vercel</h3>
+  <ol class="steps">
+    <li>Sign in at vercel.com with your GitHub account.</li>
+    <li>Click <span class="ui">Add New…</span> → <span class="ui">Project</span>, and <span class="ui">Import</span> the repository.</li>
+    <li>Set the framework preset to <b>Other</b>, leave the build settings empty, and click <span class="ui">Deploy</span>.</li>
+    <li>Your app is live at an address like <code>fleetpilot.vercel.app</code>, and this manual at <code>fleetpilot.vercel.app/manual</code>.</li>
+  </ol>
+  <p>To use your own domain, open the Vercel project, go to <b>Settings → Domains</b>, add the domain, and follow the DNS steps. Every change pushed to GitHub goes live automatically.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>Questions and fixes</h2>
+  <details><summary>My data disappeared.</summary>The data is saved in one browser on one device. Check that you're using the same browser and device, and not a private or incognito window (those don't keep data). Clearing your browser's history and site data also erases it. Restore your latest file with <b>Settings → Import backup</b>.</details>
+  <details><summary>Can my partner and I share the same data?</summary>Not live. Each browser keeps its own copy. One person can export a backup and the other can import it, but importing replaces the second person's data. Decide who keeps the main record.</details>
+  <details><summary>The PDF report won't download.</summary>Make sure the <code>lib</code> folder was uploaded next to <code>index.html</code>. If it's missing, the Reports tab shows a message saying so. Also check whether your browser is blocking downloads from the site.</details>
+  <details><summary>The Bismillah or headings show in the wrong font.</summary>Make sure the <code>fonts</code> folder was uploaded with all four Amiri files.</details>
+  <details><summary>I got a double-booking warning.</summary>Two rentals for the same car have overlapping dates. Open the Rentals tab, filter by that car, and fix the dates or cancel one of the bookings.</details>
+  <details><summary>The Dashboard and Reports show different numbers.</summary>That's expected. The Dashboard's top row shows <i>expected</i> figures from your Fleet setup. Reports and the "This month so far" row show <i>actual</i> figures from logged rentals and expenses. A big gap means your Fleet estimates need updating.</details>
+  <details><summary>Are the suggested prices guaranteed to work?</summary>No. They're a starting point based on vehicle value, segment and market type. Your own competitor research and booking results are the best guide. Use the suggestion, watch your calendar for two weeks, and adjust.</details>
+  <details><summary>Does FleetPilot connect to my Turo account?</summary>No. FleetPilot is an independent planning tool and isn't affiliated with Turo. You enter bookings yourself, which keeps your Turo login private.</details>
+  <details><summary>Does it work on a phone?</summary>Yes. The layout adjusts to small screens. Swipe the tab bar sideways to see all tabs. For long data entry, a computer is more comfortable.</details>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <h2>Glossary</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Host share / earnings plan</td><td>The percentage of the trip price you keep under your Turo plan (70%, 80% or 90%).</td></tr>
+      <tr><td>Damage responsibility</td><td>What you pay per damage incident before Turo's reimbursement begins.</td></tr>
+      <tr><td>Utilization</td><td>Booked days divided by available days. 50% means booked about half the month.</td></tr>
+      <tr><td>Net profit</td><td>Your earnings after Turo's share, minus all car costs.</td></tr>
+      <tr><td>Break-even rate</td><td>The daily rate at which earnings exactly cover costs.</td></tr>
+      <tr><td>Payback period</td><td>How many months of profit it takes to earn back your down payment and setup costs.</td></tr>
+      <tr><td>Return on cash</td><td>Yearly profit divided by the cash you put into a car.</td></tr>
+      <tr><td>Co-hosting</td><td>Managing someone else's car on Turo for a share of its earnings.</td></tr>
+      <tr><td>Extras</td><td>Paid add-ons such as delivery, unlimited miles, prepaid refuel and child seats.</td></tr>
+      <tr><td>Seasonal multiplier</td><td>A number that raises (above 1.00) or lowers (below 1.00) your base rate for a month.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin-top:18px">All figures in FleetPilot are planning estimates. Check Turo's help center for current terms, and talk to an insurance agent and a tax professional before making financial decisions. FleetPilot is not affiliated with or endorsed by Turo Inc.</p>
+</section>
+
+  </main>
+</div>
+
+<footer><div class="in"><div><div class="c2c">Creed-to-Commerce™</div>FleetPilot User's Manual · Turo Host Growth Suite · Developed by <b>Zaid Adib Ansari</b></div><div><a href="index.html" style="color:var(--gold-light)">Open the app →</a></div></div></footer>
+<a class="top" href="#top" aria-label="Back to top">↑</a>
+
+<script>
+// Search: filter sections and highlight matching words
+const q=document.getElementById('q'),secs=[...document.querySelectorAll('main section')],links=[...document.querySelectorAll('.toc a')];
+const original=new Map(secs.map(s=>[s,s.innerHTML]));
+q.addEventListener('input',()=>{
+  const term=q.value.trim().toLowerCase();let shown=0;
+  secs.forEach(s=>{
+    s.innerHTML=original.get(s);
+    const hit=!term||s.textContent.toLowerCase().includes(term);
+    s.classList.toggle('hidden',!hit);
+    const link=links.find(a=>a.getAttribute('href')==='#'+s.id);if(link)link.style.display=hit?'':'none';
+    if(hit){shown++;if(term.length>2)highlight(s,term)}
+  });
+  document.getElementById('none').style.display=shown?'none':'block';
+});
+function highlight(root,term){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const i=n.data.toLowerCase().indexOf(term);if(i<0||n.parentNode.closest('mark'))return;
+    const m=document.createElement('mark');const r=n.splitText(i);r.splitText(term.length);m.textContent=r.data;r.parentNode.replaceChild(m,r)});
+}
+// Highlight the current section in the contents
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+// After the fonts load, scroll again to the section named in the link
+if(location.hash&&document.fonts){document.fonts.ready.then(()=>{const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()})}
+</script>
+</body>
+</html>
